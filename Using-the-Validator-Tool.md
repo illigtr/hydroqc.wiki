@@ -41,7 +41,19 @@ Once the download has completed, there will be hourly consumption, per day, avai
 
 NOTE: Once the initial download is processed, subsequent logins will only update any missing historical data and missing credits, reducing the wait time for the work book to update.
 
+### Validating Winter Credits after your data has downloaded
 
+1. Switch to the Events sheet.
+2. Your winter credits will appear in the blue cells.
+    - this data should match exactly what you see in the HQ Customer Portal under Winter Credit Option details.
+3. Click the Update button.
+4. Columns J through W will be populated, using your historical data.
+5. If there are differences greater than +/- $0.01, they will show up in Column W.
+6. You can load any single event into the Simulator for further analysis.
+    - ensure you have selected a cell on the event that you are interested in.
+    - Click the Load row into Simulator button.
+
+For further information on the simulator, see this wiki page.
 
 
 
