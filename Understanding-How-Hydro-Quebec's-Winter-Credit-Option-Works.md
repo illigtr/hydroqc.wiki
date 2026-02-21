@@ -30,17 +30,17 @@ In the simplest terms, here is what HQ does to create your estimated energy cons
 
 ### An example
 
-HQ determines that a critical event will occur tomorrow, in the AM, between 6am and 10am.
-HQ requests all clients to reduce energy during this period (email alert, smartphone app).
-For the AM critical event, HQ determines the reference period to be 1am to 4am, starting 5 hours earlier for a period of 3 hours.
-HQ determines an average usage of 3 kWh for the reference period (more the actual method later on).
-HQ records actual energy consumption of 6 kWh during 1am and 4am of the critical event day.
-HQ sees that for the 3 hour reference, 3 kWh more consumption occurred, or 1 kWh per hour of the reference period.
-HQ now determines the average energy usage of 12 kWh during 6am to 10am event (more the actual method later on).
-HQ adds to the 12 kWh *an additional 4 kWh*, based on the 1 kWh per hour more energy consumed during the reference period.
-HQ calls this 12 + 4 = 16 kWh as Reference Energy.
-During the actual critical event between 6am and 10am, if you consume *less* than the Reference Energy, you are eligible for credit.
-Assuming you reduce your energy to only consume 10 kWh during the critical event, you would have saved (curtailed) 6 kWh and thus have a credit of 6 * $ 0.56786  or $ 3.40 applied to your bill.
+- HQ determines that a critical event will occur tomorrow, in the AM, between 6am and 10am.
+- HQ requests all clients to reduce energy during this period (email alert, smartphone app).
+- For the AM critical event, HQ determines the reference period to be 1am to 4am, starting 5 hours earlier for a period of 3 hours.
+- HQ determines an average usage of 3 kWh for the reference period (more the actual method later on).
+- HQ records actual energy consumption of 6 kWh during 1am and 4am of the critical event day.
+- HQ sees that for the 3 hour reference, 3 kWh more consumption occurred, or 1 kWh per hour of the reference period.
+- HQ now determines the average energy usage of 12 kWh during 6am to 10am event (more the actual method later on).
+- HQ adds to the 12 kWh *an additional 4 kWh*, based on the 1 kWh per hour more energy consumed during the reference period.
+- HQ calls this 12 + 4 = 16 kWh as Reference Energy.
+- During the actual critical event between 6am and 10am, if you consume *less* than the Reference Energy, you are eligible for credit.
+- Assuming you reduce your energy to only consume 10 kWh during the critical event, you would have saved (curtailed) 6 kWh and thus have a credit of 6 * $ 0.56786  or $ 3.40 applied to your bill.
 
 ### The Problem With the Reference Energy (estimate of your critical event consumption)
 
@@ -53,22 +53,32 @@ Since the temperature adjustment was simply your actual consumption during 1-4 a
 ### An Example of Artificially increasing the Reference Energy.
 
 > We'll reuse the example previous stated with one small change...
-HQ determines that a critical event will occur tomorrow, in the AM, between 6am and 10am.
-HQ requests all clients to reduce energy during this period (email alert, smartphone app).
-For the AM critical event, HQ determines the reference period to be 1am to 4am, starting 5 hours earlier for a period of 3 hours.
-HQ determines an average usage of 3 kWh for the reference period (more the actual method later on).
-**You decide to increase your energy consumption during the reference period, by a lot.**
-HQ records actual energy consumption of **27 kWh** (instead of 6 kWh) during 1am and 4am of the critical event day.
-HQ sees that for the 3 hour reference, **24 kWh** more consumption occurred, or **8 kWh per hour** of the reference period.
-HQ now determines the average energy usage of 12 kWh during 6am to 10am event (more the actual method later on).
-HQ adds to the 12 kWh *an additional 32 kWh*, based on the **8 kWh per** hour more energy consumed during the reference period.
-HQ calls this 12 + 32 = 40 kWh as Reference Energy.
-During the actual critical event between 6am and 10am, if you consume *less* than the Reference Energy, you are eligible for credit.
-Assuming you reduce your energy to only consume 10 kWh during the critical event, you would have saved (curtailed) 30 kWh and thus have a credit of 30 * $ 0.56786  or $ 17.03 applied to your bill. 
+- HQ determines that a critical event will occur tomorrow, in the AM, between 6am and 10am.
+- HQ requests all clients to reduce energy during this period (email alert, smartphone app).
+- For the AM critical event, HQ determines the reference period to be 1am to 4am, starting 5 hours earlier for a period of 3 hours.
+- HQ determines an average usage of 3 kWh for the reference period (more the actual method later on).
+- **You decide to increase your energy consumption during the reference period, by a lot.**
+- HQ records actual energy consumption of **27 kWh** (instead of 6 kWh) during 1am and 4am of the critical event day.
+- HQ sees that for the 3 hour reference, **24 kWh** more consumption occurred, or **8 kWh per hour** of the reference period.
+- HQ now determines the average energy usage of 12 kWh during 6am to 10am event (more the actual method later on).
+- HQ adds to the 12 kWh *an additional 32 kWh*, based on the **8 kWh per** hour more energy consumed during the reference period.
+- HQ calls this 12 + 32 = 40 kWh as Reference Energy.
+- During the actual critical event between 6am and 10am, if you consume *less* than the Reference Energy, you are eligible for credit.
+- Assuming you reduce your energy to only consume 10 kWh during the critical event, you would have saved (curtailed) 30 kWh and thus have a credit of 30 * $ 0.56786  or $ 17.03 applied to your bill. 
 >
-> Note, there was no downside to attempts to boost the Reference Energy and no risk. Every additional kWh consumed during the reference period netted $0.46!
+> Note, there was no downside to attempts to boost the Reference Energy and no risk. Every additional kWh consumed during the reference period netted $0.46, regardless!
 >
 > Some HQ clients took this boost to the extreme. Public news articles began to appear where clients wasted significant energy during the reference period, for example, by leaving all the windows open, in order to boost the temperature adjustment and the resulting reference energy high enough that they did not need to bother with reducing energy at all during the critical event and still get HQ to pay them credits exceeding $1000 per winter season!
+>
+> This abuse of the HQ WCO program did not go unnoticed. Not only were clients deliberately wasting energy, they weren't reducing the necessary energy during the critical event. This was the exact opposite of the goal of the HQ WCO program!
+
+## HQ introduces a better algorithm for Reference Energy
+
+Starting with the 2025-2026 winter season, HQ decided to cap or limit the temperature adjustment to not more that twice the average energy usage during the reference period. This limit would only be applied if, in fact, the energy curtailed by the client exceeded 40 kWh during any single critical event.
+
+The follow graph shows the effect new algorithm.
+
+
 
 
 >
