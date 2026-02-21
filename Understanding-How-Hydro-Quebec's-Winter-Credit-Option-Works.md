@@ -76,13 +76,18 @@ Since the temperature adjustment was simply your actual consumption during 1-4 a
 
 Starting with the 2025-2026 winter season, HQ decided to cap or limit the temperature adjustment to not more that twice the average energy usage during the reference period. This limit would only be applied if, in fact, the energy curtailed by the client exceeded 40 kWh during any single critical event.
 
-The follow graph of an AM critical event shows the effect new algorithm. The graph assumes a reference period average of 4 kWh. A peak average of 15 kWh, and an estimated critical peak of 20 kWh.
+The follow graph of an AM critical event shows the effect of new algorithm. The graph assumes a reference period average of 4 kWh. A peak average of 15 kWh, and an estimated critical peak of 20 kWh.
 
-The X axis is different scenarios of actual reference energy consumed (1-4am), while the Y axis shows the effect on credit $. If an HQ client attempts to boost the temperature adjustment too far, by increasing the actual energy reference 37 kWh, the resulting credit precipitates from over $25 to a measly #3.22!
+The X axis is different scenarios of actual reference energy consumed (1-4am), while the Y axis shows the effect on credit $. If an HQ client attempts to boost the temperature adjustment too far, by increasing the actual energy reference beyond 37.74 kWh, the resulting credit precipitates from $22.71 to a measly $3.22!
 
+<img width="451" height="379" alt="image" src="https://github.com/user-attachments/assets/9bba4694-d75c-4d26-8c45-8cc1cac886cd" />
 
-<img width="446" height="380" alt="image" src="https://github.com/user-attachments/assets/df0c4c8b-2548-4c61-b9c2-bb66e42161f2" />
+>
+> HQ is basically saying that in circumstances where the client seems to save a lot of energy, more that 40 kWh, then ensure that the temperature adjustment is limited to only 2 times the normal average energy consumption in the reference period. 
+>
+> In the case of the graph, the client attempted to boost the reference energy by 940% (4 kWh versus 37.75 kWh). This is unrealistic, so HQ determines that the temperature adjustment will be limited to 2 times the normal energy reference. This means the reference energy is always capped at 300% the normal reference energy, in all cases, although it can be far less.
 
+>
 
 
 
