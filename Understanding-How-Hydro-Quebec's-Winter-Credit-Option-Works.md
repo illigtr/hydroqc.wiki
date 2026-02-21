@@ -79,9 +79,9 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
 <img width="451" height="379" alt="image" src="https://github.com/user-attachments/assets/9bba4694-d75c-4d26-8c45-8cc1cac886cd" />
 
 >
-> In circumstances where the client seems to *save* a lot of energy, perhaps by abusing the WCO program, then the temperature adjustment is limited to only 2 times the normal average energy consumption in the Anchor Period. 
+> Graph Explanation
 >
-> In the case of the graph, the client attempted to boost the Anchor Period energy by 940% (4 kWh normally versus 37.75 kWh prior to a Peak Demand Event). This is obviously unrealistic additional heating, so HQ limits the Temperature Adjustment to 2 times the average energy used during the Anchor Period. This means the Reference Energy is always capped at 300% the Anchor Period average, in all cases, although it can be less.
+> The client attempted to boost the Anchor Period energy by 940% (4 kWh normally versus 37.75 kWh prior to a Peak Demand Event). This is obviously unrealistic additional heating due to cold weather, so HQ limits the Temperature Adjustment to 2 times the average energy of the Anchor Period.
 >
 
 
