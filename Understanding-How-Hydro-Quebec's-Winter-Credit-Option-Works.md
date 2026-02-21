@@ -18,7 +18,7 @@ The WCO program starts on December 1st and ends on March 31st each winter season
 
 ## So how is energy saved (curtailed) calculated?
 
-Ah, this is the most important question to ask. For HQ to determine how much energy you didn't use during a Peak Demand Event, HQ needs to determine an estimate of what you would *probably* use during a Peak Demand Event.
+Ah, this is the most important question to ask. For HQ to determine how much energy you didn't use during a [Peak Demand Event](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#peak-demand-event), HQ needs to determine an estimate of what you would *probably* use during a Peak Demand Event.
 
 In the simplest terms, here is what HQ does to create your estimated energy consumption during a Peak Demand Event:
 - establish an anchor period that is 2 or 3 hours long that starts 4 or 5 hours before the actual Peak Demand Event.
