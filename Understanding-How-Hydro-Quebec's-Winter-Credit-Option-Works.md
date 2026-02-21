@@ -141,7 +141,7 @@ The temperature adjustment is always prorated to the number of hours in the Peak
 
 #### Energy Curtailed
  
-The difference between the Energy Reference and the actual energy consumption during the Peak Demand Event.
-This is the basis for the credit $.
-Each kWh of Energy Curtailed receives a credit of CAD $ 0.56786
+- The difference between the Energy Reference and the actual energy consumption during the Peak Demand Event.
+- This is the basis for the credit $.
+- Each kWh of Energy Curtailed receives a credit of CAD $ 0.56786
  
