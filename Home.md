@@ -6,7 +6,8 @@ The home assistant tools are as follows:
 
 1. SQLite query to retrieve hourly historical data from Home Assistant that was downloaded with the hydroqc addon.
     1. You must have the hydroqc addon installed in Home Assistant.
-    2. Your database should be SQLite, this is the default database when Home Assistant is installed via Raspberry Pi Imager.
+    2. Your database should be SQLite, this is the default database when Home Assistant is installed via Raspberry Pi Imager.[example](https://www.example.com/my%20great%20page)
+
 
 2. SQLite queries (3 of them) to calculate Average Anchor Consumption, Average Peak Consumption and Average Critical Peak Consumption.
     1. These queries can be used in Home Assistant to create SQL sensors that update in real time.
