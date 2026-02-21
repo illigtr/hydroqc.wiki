@@ -25,7 +25,7 @@ In the simplest terms, here is what HQ does to create your estimated energy cons
 - determine what you normally consume during this Anchor Period by averaging consumption over a 5 day [Reference Period](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#reference-period).
 - compare average usage with what you actually consumed during the Anchor Period preceding the Peak Demand Event and calculate a [Temperature Adjustment](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#reference-period).
 - establish an [Energy Reference](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#reference-period) (or estimate of what you would probably consume during the Peak Demand Event) by adding what you normally consume during the same period as the Peak Demand Event (averaged over a 5 day Reference Period) and the Temperature Adjustment.
-- Finally, determine the [Energy Curtailed]() as the difference between the Energy Reference and the actual energy consumed during the Peak Demand Event.
+- Finally, determine the [Energy Curtailed](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#energy-curtailed) as the difference between the Energy Reference and the actual energy consumed during the Peak Demand Event.
 
 ### An example
 
