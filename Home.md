@@ -10,14 +10,17 @@ The home assistant tools are as follows:
 
 2. SQLite queries (3 of them) to calculate Average Anchor Consumption, Average Peak Consumption and Average Critical Peak Consumption.
     1. These queries can be used in Home Assistant to create SQL sensors that update in real time.
-    2. Instructions here.
+    2. Instructions [here](https://github.com/illigtr/hydroqc/wiki/Home-Automation-and-HydroQC).
 
 3. A package add-on for any ESPHome device that has either whole house energy tracking or, minimally, main heating energy tracking sensors.
     1. You need minimally an ESPHome device you have control over.
     2. This device must have either current transformers or connect to some energy monitoring system for your home, fully or partially.
     3. The package will automatically determine the optimum Critical Anchor for maximum energy savings and maximum HQ WCO credits.
     4. An additional optional example of Home Assistant automation shows how this package can manage energy consumption during peak critical events.
-    5. Instructions here.
+    5. Instructions  [here](https://github.com/illigtr/hydroqc/wiki/Home-Automation-and-HydroQC).
 
 4. A spreadsheet to calculate and validate Hydro Quebec Winter Option credit dollars.
+>
+> The latest version is [here](https://github.com/illigtr/hydroqc/blob/main/WCO%20Validation%20Simulator%20Tool%20-%20v5.0.xlsm)
+>
 
