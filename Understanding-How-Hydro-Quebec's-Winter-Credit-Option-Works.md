@@ -42,7 +42,7 @@ In the simplest terms, here is what HQ does to create your estimated energy cons
 - During the actual Peak Demand Event, between 6am and 10am, if you consume *less* than the Reference Energy, you are eligible for credit.
 - Assuming you reduce your energy to only consume 10 kWh during the critical event, you would have saved (curtailed) 6 kWh and thus have a credit of 6 * $ 0.56786  or $ 3.40 applied to your bill.
 
-### The Problem With the Reference Energy (estimate of your critical event consumption)
+### The Problem With the Reference Energy (Peak Demand Event consumption)
 
 Since it is impossible to actually know, in advance, what you normally would consume during a critical event, HQ has no choice but to create an estimate.
 This estimate is based on some simple mathematical rules and is detailed in the official HQ Tariff Rate Guide annually.
@@ -50,20 +50,16 @@ After the WCO program was introduced in 2020, some clients determined that one c
 The Reference Energy is, after all, simply what you normally consume during 6-10 am *plus* the temperature adjustment.
 Since the temperature adjustment was simply your actual consumption during 1-4 am less your average consumption, one could significantly increase the kWh that represented the temperature adjustment by increasing your actual consumption during the reference period, even by a lot.
 
-### An Example of Artificially increasing the Reference Energy.
+### An Example of Artificially Increasing the Reference Energy.
 
-> We'll reuse the example previous stated with one small change...
+> We will reuse the previous example with one *small* change...
 - HQ determines that a Peak Demand Event will occur tomorrow, in the AM, between 6am and 10am.
-- HQ requests all clients to reduce energy during this period (email alert, smartphone app).
-- For the AM Peak Demand Event, HQ determines the Anchor Period to be 1am to 4am, starting 5 hours earlier for a period of 3 hours.
 - HQ determines an average usage of 3 kWh for the Anchor Period.
-- ***CHANGE: You decide to increase your energy consumption during the Anchor Period, by a lot.***
-- HQ records actual energy consumption of **27 kWh** (instead of 6 kWh) during 1am and 4am of the Peak Demand Event.
-- HQ sees that for the 3 hour reference, **24 kWh** more consumption occurred, or **8 kWh per hour** of the Anchor Period.
-- HQ now determines the average energy usage of 12 kWh during 6am to 10am event.
-- HQ adds to the 12 kWh ***an additional 32 kWh***, based on the **8 kWh per** hour more energy consumed during the Anchor Period.
-- Reference Energy is now 40kWh.
-- Assuming you reduce your energy to only consume 10 kWh during the critical event, you would have saved (curtailed) 30 kWh and thus have a credit of 30 * $ 0.56786  or ***$ 17.03*** applied to your bill. 
+> ***CHANGE: You decide to increase your energy consumption during the Anchor Period, by a lot.***
+- HQ records actual energy consumption of **27 kWh** (instead of 6 kWh) during 1am and 4am of the Peak Demand Event. This works out to **8 kWh per hour** compared to 1 kWh in the previous example.
+- HQ adds to the Peak Event Average of 12 kWh ***an additional 32 kWh***.
+- Reference Energy is now 40kWh, compared to only 16 kWh in the first example.
+- Assuming the same 10 kWh during the Peak Demand Event, you curtailed 30 kWh, and your credit is  ***$ 17.03***.
 >
 > Note, there was no downside to attempts to boost the Reference Energy and no risk. Every additional kWh consumed during the Anchor Period netted $0.46, regardless!
 >
@@ -71,9 +67,10 @@ Since the temperature adjustment was simply your actual consumption during 1-4 a
 >
 > This abuse of the HQ WCO program did not go unnoticed. Not only were clients deliberately wasting energy, they weren't reducing the necessary energy during the critical event. This was the exact opposite of the goal of the HQ WCO program!
 
+
 ## A Better Algorithm for Reference Energy
 
-Starting with the 2025-2026 winter season, HQ decided to cap or limit the Temperature Adjustment to not more that twice the average energy usage during the Anchor Period. This limit would only be applied if, in fact, the Energy Curtailed by the client exceeded 40 kWh during any single critical event.
+Starting with the 2025-2026 winter season, HQ decided to cap or limit the Temperature Adjustment to not more that twice the average energy usage during the Anchor Period. This limit would only be applied if, in fact, the Energy Curtailed by the client exceeded 40 kWh during any single Peak Demand Event.
 
 The follow graph of an AM critical event shows the effect of new algorithm. The graph assumes Anchor Period average of 4 kWh. A Peak Period average of 15 kWh, and an estimated Peak Demand Event of 20 kWh.
 
