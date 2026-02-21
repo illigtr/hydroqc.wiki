@@ -57,7 +57,7 @@ Since the temperature adjustment was simply your actual consumption during 1-4 a
 - HQ requests all clients to reduce energy during this period (email alert, smartphone app).
 - For the AM critical event, HQ determines the reference period to be 1am to 4am, starting 5 hours earlier for a period of 3 hours.
 - HQ determines an average usage of 3 kWh for the reference period (more the actual method later on).
-- **You decide to increase your energy consumption during the reference period, by a lot.**
+- ***CHANGE: You decide to increase your energy consumption during the reference period, by a lot.***
 - HQ records actual energy consumption of **27 kWh** (instead of 6 kWh) during 1am and 4am of the critical event day.
 - HQ sees that for the 3 hour reference, **24 kWh** more consumption occurred, or **8 kWh per hour** of the reference period.
 - HQ now determines the average energy usage of 12 kWh during 6am to 10am event (more the actual method later on).
@@ -76,7 +76,12 @@ Since the temperature adjustment was simply your actual consumption during 1-4 a
 
 Starting with the 2025-2026 winter season, HQ decided to cap or limit the temperature adjustment to not more that twice the average energy usage during the reference period. This limit would only be applied if, in fact, the energy curtailed by the client exceeded 40 kWh during any single critical event.
 
-The follow graph shows the effect new algorithm.
+The follow graph of an AM critical event shows the effect new algorithm. The graph assumes a reference period average of 4 kWh. A peak average of 15 kWh, and an estimated critical peak of 20 kWh.
+
+The X axis is different scenarios of actual reference energy consumed (1-4am), while the Y axis shows the effect on credit $. If an HQ client attempts to boost the temperature adjustment too far, by increasing the actual energy reference 37 kWh, the resulting credit precipitates from over $25 to a measly #3.22!
+
+
+<img width="446" height="380" alt="image" src="https://github.com/user-attachments/assets/df0c4c8b-2548-4c61-b9c2-bb66e42161f2" />
 
 
 
