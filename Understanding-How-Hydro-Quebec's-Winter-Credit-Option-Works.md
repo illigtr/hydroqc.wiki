@@ -118,8 +118,13 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
 
 - Average Peak Consumption
     - The Average Peak Consumption is the average of the sums of each hour of the Average Peak across the Reference Period, removing the minimum and maximum value from each hour.
-    - An AM Peak Demand Event occurring on a weekday/weekend would have an Average Peak Consumptionn calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
-    - A PM Peak Demand Event occurring on a weekday/weekend would have an Average Peak Consumptionn calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
+    - An AM Peak Demand Event occurring on a weekday/weekend would have an Average Peak Consumption calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
+    - A PM Peak Demand Event occurring on a weekday/weekend would have an Average Peak Consumption calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
 
 - Temperature Adjustment
-    - This is
+    - In kWh, this represents the difference between the actual energy consumption of the Anchor Period immediately preceding the Peak Demand Event and the Average Anchor Consumption.
+    - If the Curtailed Energy exceeds 40 kWh, then the temperature adjustment is limited to a maximum of 2 times the Average Anchor Consumption.
+    - The temperature adjustment is always prorated to the number of hours in the Peak Demand Event.
+        - AM Temperature Adjustments are prorated by 4/3 ( 3 hour Anchor Period, 4 hour Peak Demand Event)
+        - PM Temperature Adjustments are prorated by 2 ( 2 hour Anchor Period, 4 hour Peak Demand Event)
+
