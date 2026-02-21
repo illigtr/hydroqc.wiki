@@ -81,7 +81,7 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
 >
 > Graph Explanation
 >
-> The client attempted to boost the Anchor Period energy by 940% (4 kWh normally versus 37.75 kWh prior to a Peak Demand Event). This is obviously unrealistic additional heating due to cold weather, so HQ limits the Temperature Adjustment to 2 times the average energy of the Anchor Period.
+> The client attempted to boost the Anchor Period energy by 940% (4 kWh normally versus 37.75 kWh prior to a Peak Demand Event). This is obviously unrealistic additional heating due to cold weather, so HQ limits the Temperature Adjustment to 2 times the average energy of the Anchor Period, when the Curtailed Energy exceeds 40 kWh.
 >
 
 
