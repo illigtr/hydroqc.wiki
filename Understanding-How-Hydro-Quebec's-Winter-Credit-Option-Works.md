@@ -90,38 +90,44 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
 
 ## List of Definitions Used For WCO
 
-- Peak Demand Event
+#### Peak Demand Event
     - A period of 4 consecutive hours where HQ requests that clients reduce their energy consumption.
     - A morning peak demand event occurs between 6am and 10am.
     - An evening peak demand event occurs between 4pm and 10pm.
     - Energy saved (curtailed) by the client is rewarded with a credit of $ 0.56786 per kWh.
     - There can be up to 30 such events between December 1st and March 31st, excluding certain holiday dates.
-- Reference Energy
+
+#### Reference Energy
     - An estimation, made by HQ, of what your energy consumption would be during a Peak Demand Event.
     - This is based on the *average normal energy consumption* during the same period as the peak demand event.
     - The average is increased with a temperature adjustment to account for the cold weather.
     - The sum of average peak energy usage and the temperature adjustment is the Reference Energy.
-- Anchor Period
+
+#### Anchor Period
     - In order to establish an estimate for the Reference Energy and Temperature Adjustment, an Anchor Period *prior* to the peak demand event is used.
     - For peak demand events occurring in the AM, the Anchor Period is 1-4am.
     - For peak demand events occurring in the PM, the Anchor Period is 12-2pm.
-- Reference Period
+
+#### Reference Period
     - In order to calculate the Temperature Adjustment and the Reference Energy, a reference period of 5 previous similar days are used to calculate and average.
     - Previous days do not include days where a peak demand event occurred.
     - Previous days do not include specific holiday days.
     - If the current Peak Demand Event occurs on a weekday, then only the last 5 weekdays are used.
     - If the current Peak Demand Event occurs on a weekend day, then only the last 5 weekend days are used.
-- Average Anchor Consumption
+
+#### Average Anchor Consumption
     - The Average Anchor Consumption is the average of the sums of each hour of the Anchor Period across the Reference Period, removing the minimum and maximum value from each hour.
     - An AM Peak Demand Event occurring on a weekday/weekend would have an Average Anchor Consumption calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
     - A PM Peak Demand Event occurring on a weekday/weekend would have an Average Anchor Consumption calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
 
-- Average Peak Consumption
+
+#### Average Peak Consumption
     - The Average Peak Consumption is the average of the sums of each hour of the Average Peak across the Reference Period, removing the minimum and maximum value from each hour.
     - An AM Peak Demand Event occurring on a weekday/weekend would have an Average Peak Consumption calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
     - A PM Peak Demand Event occurring on a weekday/weekend would have an Average Peak Consumption calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
 
-- Temperature Adjustment
+
+#### Temperature Adjustment
     - In kWh, this represents the difference between the actual energy consumption of the Anchor Period immediately preceding the Peak Demand Event and the Average Anchor Consumption.
     - If the Curtailed Energy exceeds 40 kWh, then the temperature adjustment is limited to a maximum of 2 times the Average Anchor Consumption.
     - The temperature adjustment is always prorated to the number of hours in the Peak Demand Event.
