@@ -4,24 +4,25 @@ Hydro Quebec (referred to as HQ further on) is the Quebec province's main energy
 
 Unfortunately, much of the infrastructure is aging and the demand for more energy continues to increase dramatically.
 
-For many years now, HQ has started to educate residents on wise energy use, especially during frigid winter days where the electrical grid comes under significant strain. During such critical events, HQ needs to bring fossil fuel electrical generators on line to meet demand. This is costly compared to hydroelectricity and environmentally unfavorable. 
+For many years now, HQ has started to educate clients on wise energy use, especially during frigid winter days where the electrical grid comes under significant strain. During such critical events, HQ needs to bring fossil fuel electrical generators on line to meet demand. This is costly compared to hydroelectricity and environmentally unfavorable. 
 
-One of the programs to entice residents to reduce energy usage during such critical events is *Rate D with Winter Credit Option*.
+One of the programs to entice clients to reduce energy usage during such critical events is *Rate D with Winter Credit Option*.
 
 ## What is Rate D with Winter Credit Option?
 
 First off, Rate D is the standard electrical rate for most non-commercial (domestic) clients. It is a tiered rate, with the first tranche of 40 kWh per day charged at one rate and the remaining energy above 40 kWh charged at a higher rate. This effectively comes to a combined rate of about CAD $ 0.11/kWh.
 
-Adding the voluntary Winter Credit Option (WCO from this point on) to the base Rate D has no downside. It doesn't change your billing at all if you don't change your energy consumption. However, if you reduce your energy consumption when HQ requests it, like during frigid winter days, HQ will credit you $ 0.56786 per kWh of saved energy (HQ calls this curtailed energy). This credit is over 500% the base rate D, making it very attractive to the client to save energy. *It is like saying for every kWh a domestic user saves, HQ will credit you the equivalent of 5 kWh!*
+Adding the voluntary Winter Credit Option (WCO from this point on) to the base Rate D has no downside. It doesn't change a client's billing at all if the client doesn't change their energy consumption. However, if the client reduces their energy consumption when HQ requests it, like during frigid winter days, HQ will credit the client $ 0.56786 per kWh of saved energy (HQ calls this Curtailed Energy). This credit is over 500% the base rate D, making it very attractive to the client to save energy. *It is like saying for every kWh a domestic client saves, HQ will credit the client the equivalent of 5 kWh!*
 
 The WCO program starts on December 1st and ends on March 31st each winter season. There can be a maximum of 30 critical events, where HQ asks you to reduce your energy during a period of 4 hours. These critical periods are usually 6am to 10am and 4pm to 8pm. Certain holiday periods are excluded from the program completely (Christmas, New Years, Good Friday).
 
 ## So how is energy saved (curtailed) calculated?
 
-Ah, this is the most important question to ask. For HQ to determine how much energy you didn't use during a [Peak Demand Event](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#peak-demand-event), HQ needs to determine an estimate of what you would *probably* use during a Peak Demand Event.
+Ah, this is the most important question to ask. For HQ to determine how much energy the client didn't use during a [Peak Demand Event](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#peak-demand-event), HQ needs to determine an estimate of what the client would *probably* use during a Peak Demand Event.
 
 In the simplest terms, here is what HQ does to create your estimated energy consumption during a Peak Demand Event:
 - establish an [Anchor Period](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#anchor-period) that is 2 or 3 hours long that starts 4 or 5 hours before the actual Peak Demand Event.
+- This Anchor Period, preceding a Peak Demand Event, is used to determine the effect of very cold weather on energy consumption, comparing what a client normally consumes during this period versus what they consume immediately prior to a Peak Demand Event.
 - determine what you normally consume during this Anchor Period by averaging consumption over a 5 day [Reference Period](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#reference-period).
 - compare average usage with what you actually consumed during the Anchor Period preceding the Peak Demand Event and calculate a [Temperature Adjustment](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#reference-period).
 - establish an [Energy Reference](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#reference-period) (or estimate of what you would probably consume during the Peak Demand Event) by adding what you normally consume during the same period as the Peak Demand Event (averaged over a 5 day Reference Period) and the Temperature Adjustment.
@@ -55,15 +56,14 @@ Since the temperature adjustment was simply your actual consumption during 1-4 a
 - HQ determines that a Peak Demand Event will occur tomorrow, in the AM, between 6am and 10am.
 - HQ requests all clients to reduce energy during this period (email alert, smartphone app).
 - For the AM Peak Demand Event, HQ determines the Anchor Period to be 1am to 4am, starting 5 hours earlier for a period of 3 hours.
-- HQ determines an average usage of 3 kWh for the Anchor Period (more the actual method later on).
+- HQ determines an average usage of 3 kWh for the Anchor Period.
 - ***CHANGE: You decide to increase your energy consumption during the Anchor Period, by a lot.***
 - HQ records actual energy consumption of **27 kWh** (instead of 6 kWh) during 1am and 4am of the Peak Demand Event.
 - HQ sees that for the 3 hour reference, **24 kWh** more consumption occurred, or **8 kWh per hour** of the Anchor Period.
-- HQ now determines the average energy usage of 12 kWh during 6am to 10am event (more the actual method later on).
-- HQ adds to the 12 kWh *an additional 32 kWh*, based on the **8 kWh per** hour more energy consumed during the Anchor Period.
-- HQ calls this 12 + 32 = 40 kWh as Reference Energy.
-- During the actual Peak Demand Event, between 6am and 10am, if you consume *less* than the Reference Energy, you are eligible for credit.
-- Assuming you reduce your energy to only consume 10 kWh during the critical event, you would have saved (curtailed) 30 kWh and thus have a credit of 30 * $ 0.56786  or $ 17.03 applied to your bill. 
+- HQ now determines the average energy usage of 12 kWh during 6am to 10am event.
+- HQ adds to the 12 kWh ***an additional 32 kWh***, based on the **8 kWh per** hour more energy consumed during the Anchor Period.
+- Reference Energy is now 40kWh.
+- Assuming you reduce your energy to only consume 10 kWh during the critical event, you would have saved (curtailed) 30 kWh and thus have a credit of 30 * $ 0.56786  or ***$ 17.03*** applied to your bill. 
 >
 > Note, there was no downside to attempts to boost the Reference Energy and no risk. Every additional kWh consumed during the Anchor Period netted $0.46, regardless!
 >
@@ -77,14 +77,14 @@ Starting with the 2025-2026 winter season, HQ decided to cap or limit the Temper
 
 The follow graph of an AM critical event shows the effect of new algorithm. The graph assumes Anchor Period average of 4 kWh. A Peak Period average of 15 kWh, and an estimated Peak Demand Event of 20 kWh.
 
-The X axis is different scenarios of actual Anchor Period energy consumed (1-4am), while the Y axis shows the effect on credit $. If an HQ client attempts to boost the Temperature Adjustment too far, by increasing the Anchor Period actual consumption beyond 37.74 kWh, the resulting credit precipitates from $22.71 to a measly $3.22!
+The X axis is different scenarios of actual Anchor Period energy consumed (1-4am), while the Y axis shows the effect on credit $. If an HQ client attempts to boost the Temperature Adjustment too far, by increasing the Anchor Period actual consumption beyond 37.74 kWh, the resulting credit precipitates from $22.71 to a measly $3.22! ***Not only has most of the WCO credit been lost, the client still needs to pay for the 37.75 kWh of wasted energy!***
 
 <img width="451" height="379" alt="image" src="https://github.com/user-attachments/assets/9bba4694-d75c-4d26-8c45-8cc1cac886cd" />
 
 >
-> HQ is basically saying that in circumstances where the client seems to save (curtail) a lot of energy, more that 40 kWh during the Peak Demand Event, then ensure that the temperature adjustment is limited to only 2 times the normal average energy consumption in the Anchor Period. 
+> In circumstances where the client seems to *save* a lot of energy, perhaps by abusing the WCO program, then the temperature adjustment is limited to only 2 times the normal average energy consumption in the Anchor Period. 
 >
-> In the case of the graph, the client attempted to boost the reference energy by 940% (4 kWh versus 37.75 kWh). This is obviously unrealistic additional heating, so HQ limits the Temperature Adjustment to 2 times the normal energy during the Anchor Period. This means the Reference Energy is always capped at 300% the Anchor Period average, in all cases, although it can be less.
+> In the case of the graph, the client attempted to boost the Anchor Period energy by 940% (4 kWh normally versus 37.75 kWh prior to a Peak Demand Event). This is obviously unrealistic additional heating, so HQ limits the Temperature Adjustment to 2 times the average energy used during the Anchor Period. This means the Reference Energy is always capped at 300% the Anchor Period average, in all cases, although it can be less.
 >
 
 
