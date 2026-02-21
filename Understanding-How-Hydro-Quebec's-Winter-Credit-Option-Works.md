@@ -88,7 +88,7 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
 >
 
 
-## List of HQ Definitions used for WCO
+## List of Definitions Used For WCO
 
 - Peak Demand Event
     - A period of 4 consecutive hours where HQ requests that clients reduce their energy consumption.
@@ -101,14 +101,25 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
     - This is based on the *average normal energy consumption* during the same period as the peak demand event.
     - The average is increased with a temperature adjustment to account for the cold weather.
     - The sum of average peak energy usage and the temperature adjustment is the Reference Energy.
-- Temperature Adjustment Period (also known as the Anchor Period)
-    - In order to establish an estimate for the reference energy and temperature adjustment, an anchor period *prior* to the peak demand event is used.
-    - For peak demand events occurring in the AM, the anchor period is 1-4am.
-    - For peak demand events occurring in the PM, the anchor period is 12-2pm.
+- Anchor Period
+    - In order to establish an estimate for the Reference Energy and Temperature Adjustment, an Anchor Period *prior* to the peak demand event is used.
+    - For peak demand events occurring in the AM, the Anchor Period is 1-4am.
+    - For peak demand events occurring in the PM, the Anchor Period is 12-2pm.
 - Reference Period
     - In order to calculate the Temperature Adjustment and the Reference Energy, a reference period of 5 previous similar days are used to calculate and average.
-    - Previous days do not include days where a peak demand event occurred
+    - Previous days do not include days where a peak demand event occurred.
     - Previous days do not include specific holiday days.
     - If the current Peak Demand Event occurs on a weekday, then only the last 5 weekdays are used.
     - If the current Peak Demand Event occurs on a weekend day, then only the last 5 weekend days are used.
+- Average Anchor Consumption
+    - The Average Anchor Consumption is the average of the sums of each hour of the Anchor Period across the Reference Period, removing the minimum and maximum value from each hour.
+    - An AM Peak Demand Event occurring on a weekday/weekend would have an Average Anchor Consumption calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
+    - A PM Peak Demand Event occurring on a weekday/weekend would have an Average Anchor Consumption calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
 
+- Average Peak Consumption
+    - The Average Peak Consumption is the average of the sums of each hour of the Average Peak across the Reference Period, removing the minimum and maximum value from each hour.
+    - An AM Peak Demand Event occurring on a weekday/weekend would have an Average Peak Consumptionn calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
+    - A PM Peak Demand Event occurring on a weekday/weekend would have an Average Peak Consumptionn calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
+
+- Temperature Adjustment
+    - This is
