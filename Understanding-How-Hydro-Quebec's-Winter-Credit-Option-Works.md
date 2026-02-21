@@ -21,11 +21,11 @@ The WCO program starts on December 1st and ends on March 31st each winter season
 Ah, this is the most important question to ask. For HQ to determine how much energy you didn't use during a [Peak Demand Event](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#peak-demand-event), HQ needs to determine an estimate of what you would *probably* use during a Peak Demand Event.
 
 In the simplest terms, here is what HQ does to create your estimated energy consumption during a Peak Demand Event:
-- establish an anchor period that is 2 or 3 hours long that starts 4 or 5 hours before the actual Peak Demand Event.
-- determine what you normally consume during this Anchor Period by averaging consumption over a 5 day Reference Period.
-- compare average usage with what you actually consumed during the Anchor Period preceding the Peak Demand Event and calculate a Temperature Adjustment.
-- establish an Energy Reference (or estimate of what you would probably consume during the Peak Demand Event) by adding what you normally consume during the same period as the Peak Demand Event (averaged over a 5 day Reference Period) and the Temperature Adjustment.
-- Finally, determine the Energy Curtailed as the difference between the Energy Reference and the actual energy consumed during the Peak Demand Event.
+- establish an [Anchor Period](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#anchor-period) that is 2 or 3 hours long that starts 4 or 5 hours before the actual Peak Demand Event.
+- determine what you normally consume during this Anchor Period by averaging consumption over a 5 day [Reference Period](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#reference-period).
+- compare average usage with what you actually consumed during the Anchor Period preceding the Peak Demand Event and calculate a [Temperature Adjustment](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#reference-period).
+- establish an [Energy Reference](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works#reference-period) (or estimate of what you would probably consume during the Peak Demand Event) by adding what you normally consume during the same period as the Peak Demand Event (averaged over a 5 day Reference Period) and the Temperature Adjustment.
+- Finally, determine the [Energy Curtailed]() as the difference between the Energy Reference and the actual energy consumed during the Peak Demand Event.
 
 ### An example
 
@@ -134,3 +134,8 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
         - AM Temperature Adjustments are prorated by 4/3 ( 3 hour Anchor Period, 4 hour Peak Demand Event)
         - PM Temperature Adjustments are prorated by 2 ( 2 hour Anchor Period, 4 hour Peak Demand Event)
 
+#### Energy Curtailed
+    - The difference between the Energy Reference and the actual energy consumption during the Peak Demand Event.
+    - This is the basis for the credit $.
+    - Each kWh of Energy Curtailed receives a credit of CAD $ 0.56786
+ 
