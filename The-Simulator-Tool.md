@@ -8,12 +8,12 @@ Although the individual sheets in the workbook are protected, none are password 
 > If you populate the tool with your own data, then you can select an existing Winter Credit event and load it into the simulator.
 > To do this, select the Events sheet, select a single event row, then click the **Load Row into Simulator**.
 
-> If you are not familiar with the following terms, Anchor, Peak, Critical event, other, please read this section first.
+> If you are not familiar with the following terms, Anchor, Peak, Critical event, other, please read this [section](https://github.com/illigtr/hydroqc/wiki/Understanding-How-Hydro-Quebec's-Winter-Credit-Option-Works) first.
 
 ## Using the Simulator
 
 1. Open the workbook tool.
-2. Optionally, download your data from the Hydro Quebec Customer Portal.
+2. Optionally, download your data from the Hydro Quebec Customer Portal. Instructions are [here](https://github.com/illigtr/hydroqc/wiki/Using-the-Validator-Tool).
 3. Switch to the **Simulator** sheet.
 > If you automatically loaded your data from an existing event in the Events tab, they you already have the orange and blue cells filled in.
 4. The minimum information required to run the simulator is:
@@ -36,4 +36,11 @@ Although the individual sheets in the workbook are protected, none are password 
     - If subsequent rows past row 30 show increasing credits, you may benefit by increasing your energy consumption to a maximum of Row 39. Row 39 is the most credit that can ever be had from HQ based on your input values.
     - *Ultimately, your goal is to ensure you do not exceed this value in energy consumption during the critical anchor event.*
 
+>
+> Assuming you have downloaded and/or updated all your HQ data, you can simply find your average energy consumption for both anchor and peak periods for any date, from December 1st to today, by entering the date in an empty row, in column C of the Events tab. Click the update button and you Anchor Average and Peak Average consumption values will be calculate for you from your HQ historical data. You can then load those values into the simulator with the "Load row into Simulator" button.
+>
+> You can only enter one date, and the date must exist in your HQ data. See your Data tab.
+
+
+If you have Home Assistant with some device that has whole house energy monitoring, I have created custom configurations for ESPHome that not only calculates your optimal critical anchor energy target but also allows you to create automations that meet, but not exceed the target. This will maximise your HQ WCO energy credit dollars, without penalising you if you exceed the target. More information [here](https://github.com/illigtr/hydroqc/wiki).
  
