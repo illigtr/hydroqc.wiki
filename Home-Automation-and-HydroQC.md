@@ -12,9 +12,10 @@ This page is intended specifically for users of Home Automation with the [HydroQ
 
 4. Before using these queries, you will need to modify Home Assistant configuration.yaml to extend sensor history to 60 days. Without this modification, the queries may not identify previous critical events days when calculating averages. Add this code block to your HA configuration.yaml
 
+```yaml
     recorder:  
         purge_keep_days: 60
-
+```
 
 ## Interactively Fetching HQ Hourly Consumption History
 
