@@ -14,7 +14,7 @@ This page is intended specifically for users of Home Automation with the [HydroQ
 
 
     recorder:  
-        purge_keep_days: 60
+      purge_keep_days: 60
 
 
 ## Interactively Fetching HQ Hourly Consumption History
