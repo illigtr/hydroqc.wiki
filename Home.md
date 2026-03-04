@@ -22,7 +22,7 @@ The home assistant tools are as follows:
 
 4. A spreadsheet to calculate and validate Hydro Quebec Winter Option credit dollars.
 >
-> The latest version is [here](https://github.com/illigtr/hydroqc/blob/main/WCO%20Validation%20Simulator%20Tool%20-%20v5.0.xlsm).
+> The latest version is [here](https://github.com/illigtr/hydroqc/blob/main/WCO%20Validation%20Simulator%20Tool%20-%20v5.2.xlsm).
 > You can find detailed instructions on using the Simulator tool [here](https://github.com/illigtr/hydroqc/wiki/The-Simulator-Tool) and the Validator tool [here](https://github.com/illigtr/hydroqc/wiki/Using-the-Validator-Tool).
 >
 
