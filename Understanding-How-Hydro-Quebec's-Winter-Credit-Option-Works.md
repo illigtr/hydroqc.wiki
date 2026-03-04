@@ -87,13 +87,14 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
 
 ## List of Definitions Used For WCO
 
-#### Peak Demand Event (aka Critical Peak Period)
+#### Peak Demand Event
 
  - A period of 4 consecutive hours where HQ requests that clients reduce their energy consumption.
  - A morning peak demand event occurs between 6am and 10am.
  - An evening peak demand event occurs between 4pm and 10pm.
  - Energy saved (curtailed) by the client is rewarded with a credit of $ 0.56786 per kWh.
  - There can be up to 30 such events between December 1st and March 31st, excluding certain holiday dates.
+ - NOTE: In the hydro-qc add-on for Home Assistant, this Peak Demand Event is also known as Critical Peak Period.
 
 #### Reference Energy
 
@@ -102,12 +103,22 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
  - The average is increased with a temperature adjustment to account for the cold weather.
  - The sum of average peak energy usage and the temperature adjustment is the Reference Energy.
 
-#### Anchor Period (aka Critical Anchor Period)
+#### Anchor Period
 
  - In order to establish an estimate for the Reference Energy and Temperature Adjustment, an Anchor Period *prior* to the peak demand event is used.
  - For peak demand events occurring in the AM, the Anchor Period is 1-4am.
  - For peak demand events occurring in the PM, the Anchor Period is 12-2pm.
  - Note: *HQ does not specifically name this period, it is only described as such above.*
+ - To distinguish between anchor periods used to calculate average anchor consumption and the anchor period immediately prior to a peak demand event, the latter is called Critical Anchor Period in the hydro-qc add-on for Home Assistant.
+
+#### Peak Period
+
+ - This period is used to calculate average energy usage across the reference period.
+ - For non-peak demand events occurring in the AM, the Anchor Period is 1-4am.
+ - For non- demand events occurring in the PM, the Anchor Period is 12-2pm.
+ - Note: *HQ does not specifically name this period, it is only described as such above.*
+ - To distinguish between peak periods used to calculate average peak consumption and the peak period during a peak demand event, the latter is called Critical Peak Period in the hydro-qc add-on for Home Assistant.
+
 
 #### Reference Period
 
@@ -125,7 +136,7 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
 
 #### Average Peak Consumption
 
- - The Average Peak Consumption is the average of the sums of each hour of the Average Peak across the Reference Period, removing the minimum and maximum value from each hour.
+ - The Average Peak Consumption is the average of the sums of each hour of the Peak Period across the Reference Period, removing the minimum and maximum value from each hour.
  - An AM Peak Demand Event occurring on a weekday/weekend would have an Average Peak Consumption calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
  - A PM Peak Demand Event occurring on a weekday/weekend would have an Average Peak Consumption calculated by a Reference Period of the 5 previous matching weekday/weekend days, summing the average hourly consumption for each hour, excluding the minimum and maximum values, between 1am and 4am.
 
