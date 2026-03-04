@@ -87,7 +87,7 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
 
 ## List of Definitions Used For WCO
 
-#### Peak Demand Event
+#### Peak Demand Event (aka Critical Peak Period)
 
  - A period of 4 consecutive hours where HQ requests that clients reduce their energy consumption.
  - A morning peak demand event occurs between 6am and 10am.
@@ -102,11 +102,12 @@ The X axis is different scenarios of actual Anchor Period energy consumed (1-4am
  - The average is increased with a temperature adjustment to account for the cold weather.
  - The sum of average peak energy usage and the temperature adjustment is the Reference Energy.
 
-#### Anchor Period
+#### Anchor Period (aka Critical Anchor Period)
 
  - In order to establish an estimate for the Reference Energy and Temperature Adjustment, an Anchor Period *prior* to the peak demand event is used.
  - For peak demand events occurring in the AM, the Anchor Period is 1-4am.
  - For peak demand events occurring in the PM, the Anchor Period is 12-2pm.
+ - Note: *HQ does not specifically name this period, it is only described as such above.*
 
 #### Reference Period
 
