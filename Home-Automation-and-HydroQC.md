@@ -1,6 +1,4 @@
-# Custom Sensors and Automations
-
-This page is intended specifically for users of Home Automation with the [HydroQC](https://hydroqc.ca/en/) add-on.
+>This page is intended specifically for users of Home Automation with the [HydroQC](https://hydroqc.ca/en/) add-on.
 
 # Summary - What These Custom Automations Do
 
