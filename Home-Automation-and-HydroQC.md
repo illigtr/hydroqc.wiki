@@ -4,7 +4,7 @@ This page is intended specifically for users of Home Automation with the [HydroQ
 
 # Summary - What These Custom Automations Do.
 
-It is possible to maximise winter credit dollars offered by Hydro Quebec by automating energy consumption before and during winter peak demand events. This can be done *without* wasteful energy techniques that some dubious customers have resorted to.
+It is possible to maximise winter credit dollars offered by Hydro Quebec by automating energy consumption before and during winter peak demand events. This can be done *without* wasteful energy techniques that some clever, but dubious customers have resorted to.
 
 The goal of the Winter Credit Option was to encourage energy consumers to reduce their energy consumption during times of high demand, typically due to very cold winter conditions across the province. 
 
