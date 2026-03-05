@@ -46,7 +46,7 @@ recorder:
 
 ## Interactively Fetching HQ Hourly Consumption History
 > This query is not part of the automation, but a useful tool to fetch HQ hourly consumption directly from the HA database.
-1. The first query is called [Get HQ hours](https://github.com/illigtr/hydroqc/blob/main/SQLite%20-%20Get%20HQ%20Hours.txt).
+1. The query is called [Get HQ hours](https://github.com/illigtr/hydroqc/blob/main/SQLite%20-%20Get%20HQ%20Hours.txt).
 2. Download and save, or copy/paste, the query.
 3. Select SQLite Web from your sidebar. 
 4. Find the query box.
@@ -144,6 +144,17 @@ sensor:
  - A value sensor, in kWh, called HQ Critical Anchor Energy
     - This sensor is activated at the start of the critical anchor period and increments your total home energy consumption.
  - A button, called TEST - Start Critical Anchor Energy Monitoring
+
+5. To use the new sensors in automation, create an HA automation that triggers when HQ Critical Anchor Energy hits HQ Critical Anchor Target. At this point one wants to shutdown all monitored energy consumption. This will deliver the maximum WCO credit dollars. It is just that simple.
+
+Here is an example of the automation monitoring the critical anchor energy consumption. The script called "CLIMATE - Turn off heating" could also include turning off any other major energy consumers, like an EV charger, auxiliary room heating (garage, solarium, spa).
+
+<img width="918" height="651" alt="image" src="https://github.com/user-attachments/assets/a8303d3e-384a-4cba-bd31-bd995af34cae" />
+
+
+## How does the customisation find the critical anchor target?
+
+The target sensor uses the SQL sensors for anchor average consumption and peak average consumption to determine two critical anchor targets. The first target is based on the assumption you will not exceed a curtailed energy of 40 kWh, without being severely penalised. The second target is based on exceeding 40 kWh of curtailed energy and calculating your maximum savings before any futher energy consumption during the critical anchor has no effect on the credit dollars. It compares the actual credit dollars of both methods and automatically chooses the most advantageous method based on your energy consumption history as well as your estimates, if applicable, for peak demand consumption and untracked energy consumption.
 
 
 
