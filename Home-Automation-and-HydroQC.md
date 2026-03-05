@@ -45,7 +45,7 @@ The hydro-qc add-on and its automation scripts for Home Assistant already lay th
 ```
 
 ## Interactively Fetching HQ Hourly Consumption History
-
+> This query is not part of the automation, but a useful tool to fetch HQ hourly consumption directly from the HA database.
 1. The first query is called [Get HQ hours](https://github.com/illigtr/hydroqc/blob/main/SQLite%20-%20Get%20HQ%20Hours.txt).
 2. Download and save, or copy/paste, the query.
 3. Select SQLite Web from your sidebar. 
@@ -70,6 +70,15 @@ The hydro-qc add-on and its automation scripts for Home Assistant already lay th
     - **WCO Anchor Avg** (SQL query showing the current anchor average for today.)
     - **WCO Peak Avg** (SQL query showing the current peak average for today.)
     - **WCO Critical Avg** (SQL query showing the critical peak average for the season, to date.)
+
+Here is an example of the WCO Anchor Avg installed as a SQL sensor in Home Assistant.
+
+<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/3991a470-db37-4762-9d53-be36be1818bf" />
+
+<img width="250" height="300" alt="image" src="https://github.com/user-attachments/assets/c52f5b8b-3a2f-4e4b-bd97-4acc4f5ddb2e" />
+
+<img width="250" height="400" alt="image" src="https://github.com/user-attachments/assets/f693c1df-2d6a-405c-b9a9-356a2ba9868e" />
+
 
 ## Using the SQL Sensors with Custom ESPHome Sensors
 
