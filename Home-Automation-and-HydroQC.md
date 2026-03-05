@@ -2,6 +2,31 @@
 
 This page is intended specifically for users of Home Automation with the [HydroQC](https://hydroqc.ca/en/) add-on.
 
+It is possible to maximise winter credit dollars offered by Hydro Quebec by automating energy consumption before and during winter peak demand events. This can be done *without* wasteful energy techniques that some dubious customers have resorted to.
+
+The goal of the Winter Credit Option was to encourage energy consumers to reduce their energy consumption during times of high demand, typically due to very cold winter conditions across the province. 
+
+Energy reduction is a matter of personal preference. Hydro Quebec recommends reducing the thermostat setting by 1-2 degrees during the high demand period and preheating the home by 1-2 degrees just prior to the peak demand event. This conservative method may results in a few dollars of credit.
+
+More aggressive energy reduction, such as shutting down all energy consumption during the peak event, can easily result in a single credit of $20 to $40, depending on what you average energy usage is.
+
+By moderately modifying one's energy consumption over the longer term, such as reducing consumption during normal anchor periods and increasing consumption during critical anchor periods, it is possible to maximise the credit dollars for a peak demand event.
+
+The critical anchor period becomes a key variable in attaining maximum credit dollars. Setting a specific target, in kWh, for this period, ***and not exceeding*** that target, can make a huge difference on the credit dollars calculated.
+
+Here is where home automation comes in. The following SQL sensors and ESPHome automation configuration can automatically calculate the specific kWh target for the critical anchor period and enable or disable various energy devices in the home to meet the target. Additionally, the same automation can be used to reduce energy consumption during the peak demand event.
+
+>
+> Wasting energy consumption during a critical anchor (overheating while leaving the windows open) solely for purpose to increase credit dollars is ***strongly discouraged***. It is entirely against the principal of energy conservation, and it may lead to other unexpected issues (fire, water damage, freezing) or the loss of the credit dollars if Hydro Quebec considers your actions abusive.
+>
+> One of the best methods to adjusting the critical anchor target is a home EV charger. An EV charger typically draws 7.5 kW/h, or more. Over a 3 hour period, like an AM critical anchor period, it would consume easily 23 kWh. Most EV chargers can be controlled by Home Assistant. Furthermore, charging your EV at night is actually *recommended by Hydro Quebec*.
+>
+
+The hydro-qc add-on and its automation scripts for Home Assistant already lay the groundwork for the above method. What it lacks however, is calculating the optimal energy target to be used in the critical anchor period. The following SQL sensors and ESPHome automations do just that.
+
+
+
+
 ## Prepare Home Assistant First
 
 1. It is assumed your Home Assistant is using SQLite. If you have another database, these queries may work but have not been tested on any other database except SQLite. SQLite is the default database that is installed from the Home Assistant image available via Raspberry Pi Imager.
