@@ -127,8 +127,23 @@ sensor:
 >> What if you don't have a whole house energy sensor, but you do have energy sensors for main heating, EV charging, and/or other high energy consumption devices? 
 >> You can still use this custom automation, simply create one total_daily_energy sensor that sums all your various energy sensors and refer to it in the wco.yaml by replacing your id with the total_Wh in the package yaml.
 >> Further down are instructions on how to estimate your untracked energy consumption and still use this custom automation to automatically set and attain your critical anchor target for maximum savings and credit dollars.
-
 >> 
+>
+
+4. Once you ESPHome device is recompiled, you will have additional entities available to you in Home Assistant. These include:
+
+ - A slider, called Critical Peak Estimate
+    - This slider allows you to set what you think you will use as kWh during the upcoming critical demand event. If you leave this slider at zero, then the SQL query "WCO Critical Peak Average" will be used instead.
+    >
+    > The SQL query "WCO Critical Peak Average" finds your average whole house energy consumption during previous critical demand events. It does this from HQ historical data that is downloaded automatically by the hydro-qc add-on. At the beginning of the winter season, this sensor may not return any data, so you may need to use the slider to set an estimate prior to the first season peak demand event.
+    >
+ - A slider, called Untracked kWh
+    - This slider, normally left at zero, is only used if you do not have whole house energy monitoring. If you only have partial energy monitoring, then use the slider to estimate your untracked consumption during a critical anchor period.
+ - A value sensor, in kWh, called HQ Critical Anchor Target
+    - This sensor is automatically calculated for the next upcoming anchor (critical or not). The value represents the best target to achieve, but not surpass, if the anchor precedes a critical demand event.
+ - A value sensor, in kWh, called HQ Critical Anchor Energy
+    - This sensor is activated at the start of the critical anchor period and increments your total home energy consumption.
+ - A button, called TEST - Start Critical Anchor Energy Monitoring
 
 
 
