@@ -53,7 +53,7 @@ NOTE: Once the initial download is processed, subsequent logins will only update
     - ensure you have selected a cell on the event that you are interested in.
     - Click the Load row into Simulator button.
 
-For further information on the simulator, see this wiki page.
+For further information on the simulator, see [this wiki page](https://github.com/illigtr/hydroqc/wiki/The-Simulator-Tool).
 
 
 
