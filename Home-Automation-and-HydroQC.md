@@ -1,4 +1,4 @@
-# Home Automation - ESPHome - HydroQC
+# Home Automation and the Winter Credit Option
 
 This page is intended specifically for users of Home Automation with the [HydroQC](https://hydroqc.ca/en/) add-on.
 
