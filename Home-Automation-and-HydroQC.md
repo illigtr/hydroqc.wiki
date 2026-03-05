@@ -1,4 +1,4 @@
-# Home Automation and the Winter Credit Option
+# Custom Sensors and Automations
 
 This page is intended specifically for users of Home Automation with the [HydroQC](https://hydroqc.ca/en/) add-on.
 
@@ -26,7 +26,7 @@ Here is where home automation comes in. The following SQL sensors and ESPHome au
 > One of the best methods to adjusting the critical anchor target is a home EV charger. An EV charger typically draws 7.5 kW/h, or more. Over a 3 hour period, like an AM critical anchor period, it would consume easily 23 kWh.  Each kWh during the critical anchor can achieve a net savings of $0.457. So, simply charging an EV, at night, during the critical anchor, returns a net credit of over $10.53.  Most EV chargers can be controlled by Home Assistant. Furthermore, charging your EV at night is actually *recommended by Hydro Quebec*.
 >
 
-The hydro-qc add-on and its automation scripts for Home Assistant already lay the groundwork for the above method. What it lacks however, is calculating the optimal energy target to be used in the critical anchor period. The following SQL sensors and ESPHome automations do just that.
+The hydro-qc add-on and its automation scripts for Home Assistant already lay the groundwork for the above method. What it lacks however, is calculating the optimal energy target to be used in the critical anchor period. The following SQL sensors, ESPHome sensors and Home Assistant automations do just that.
 
 
 
