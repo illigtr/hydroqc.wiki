@@ -40,8 +40,8 @@ The hydro-qc add-on and its automation scripts for Home Assistant already lay th
 4. Before using these queries, you will need to modify Home Assistant configuration.yaml to extend sensor history to 60 days. Without this modification, the queries may not identify previous critical events days when calculating averages. Add this code block to your HA configuration.yaml
 
 ```yaml
-    recorder:  
-        purge_keep_days: 60
+recorder:  
+    purge_keep_days: 60
 ```
 
 ## Interactively Fetching HQ Hourly Consumption History
@@ -58,9 +58,9 @@ The hydro-qc add-on and its automation scripts for Home Assistant already lay th
 
 1. Ensure you have installed the official SQL integration into Home Assistant.
 2. Three queries have been prepared to create the following:
-    - a SQL query showing the current anchor average for today
-    - a SQL query showing the current peak average for today
-    - a SQL query showing the critical peak average for the season, to date.
+    - a [SQL query](https://github.com/illigtr/hydroqc/blob/main/WCO%20Anchor%20Avg%20-%20SQLite%20Query.txt) showing the current anchor average for today
+    - a [SQL query](https://github.com/illigtr/hydroqc/blob/main/WCO%20Peak%20Avg%20-%20SQLite%20Query.txt) showing the current peak average for today
+    - a [SQL query](https://github.com/illigtr/hydroqc/blob/main/WCO%20Critical%20Avg%20-%20SQLite%20Query.txt) showing the critical peak average for the season, to date.
 3. Create each SQL sensor using the SQL integration and copy the query text to each.
 4. Ensure the output column is set to "avg"
 5. In advanced options, set the unit of measurement to "kWh"
@@ -71,7 +71,7 @@ The hydro-qc add-on and its automation scripts for Home Assistant already lay th
     - **WCO Peak Avg** (SQL query showing the current peak average for today.)
     - **WCO Critical Avg** (SQL query showing the critical peak average for the season, to date.)
 
-Here is an example of the WCO Anchor Avg installed as a SQL sensor in Home Assistant.
+Here is an example of the WCO Anchor Avg installed as a SQL sensor in Home Assistant, including the sensors displayed on a card in the dashboard.
 
 <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/3991a470-db37-4762-9d53-be36be1818bf" />
 
@@ -79,10 +79,56 @@ Here is an example of the WCO Anchor Avg installed as a SQL sensor in Home Assis
 
 <img width="250" height="400" alt="image" src="https://github.com/user-attachments/assets/f693c1df-2d6a-405c-b9a9-356a2ba9868e" />
 
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/070150c6-bbe1-4aae-85b0-7432e4f8e9e0" />
 
 ## Using the SQL Sensors with Custom ESPHome Sensors
 
-1. This section explains the wco.yaml custom package that can be added into any ESPHome configuration that monitors partial or whole house energy consumption.
+This section explains the [wco.yaml](https://github.com/illigtr/hydroqc/blob/main/wco.yaml) custom package that can be added into any ESPHome configuration that monitors partial or whole house energy consumption.
+
+1. To install, simply copy the wco.yaml to your /config/esphome directory or subdirectory.
+2. Modify your main ESPHome yaml configuration that contains your whole house energy monitor, by including the wco.yaml as a package. Here is an example of my Power Panel ESPhome configuration, running on a custom PCB with an ESP32C3.
+
+```yaml
+substitutions:
+  devicename: epanel
+  friendly_name: "Power Panel"
+  yaml_version: "4.5.0"
+  my_version: "Y-${yaml_version} B-${base_version} D-${device_version} P-${pkg_version}"
+
+packages:
+  base: !include common/base.yaml
+  device_base: !include common/device_esp32s3_n8r8.yaml
+  other: !include common/wco.yaml #<---------------------- include this
+
+```
+3.  This package relies on a total_daily_sensor called "total_Wh". This should represent your whole house consumption. Here is an example of mine in the same Power Panel yaml.
+
+```yaml
+sensor:
+# Create a sum kW for both phases (two CTs on 120-0-120 mains)
+  - platform: template
+    id: totalwatts
+    name: "Total Power"
+    accuracy_decimals: 1
+    unit_of_measurement: 'W'
+    update_interval: 10s
+    lambda: !lambda 'return id(phase1watts).state + id(phase2watts).state;'  
+  
+# Calculate cumulative usage per day
+  - platform: total_daily_energy
+    name: "Total Daily Energy"
+    power_id: totalwatts
+    id: total_Wh # <-------------------------------this ID is used in wco.yaml
+
+```
+>
+> If the id for your sensor total_daily_energy is different, then simply replace the id "total_Wh" with your id in the wco.yaml.
+>
+>> What if you don't have a whole house energy sensor, but you do have energy sensors for main heating, EV charging, and/or other high energy consumption devices? 
+>> You can still use this custom automation, simply create one total_daily_energy sensor that sums all your various energy sensors and refer to it in the wco.yaml by replacing your id with the total_Wh in the package yaml.
+>> Further down are instructions on how to estimate your untracked energy consumption and still use this custom automation to automatically set and attain your critical anchor target for maximum savings and credit dollars.
+
+>> 
 
 
 
