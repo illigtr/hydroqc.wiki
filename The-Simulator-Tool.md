@@ -42,5 +42,5 @@ Although the individual sheets in the workbook are protected, none are password 
 > You can only enter one date, and the date must exist in your HQ data. See your Data tab.
 
 
-If you have Home Assistant with some device that has whole house energy monitoring, I have created custom configurations for ESPHome that not only calculates your optimal critical anchor energy target but also allows you to create automations that meet, but not exceed the target. This will maximise your HQ WCO energy credit dollars, without penalising you if you exceed the target. More information [here](https://github.com/illigtr/hydroqc/wiki).
+If you have Home Assistant with some device that has whole house energy monitoring, I have created custom configurations for ESPHome that not only calculates your optimal critical anchor energy target but also allows you to create automations that meet, but not exceed the target. This will maximise your HQ WCO energy credit dollars, without penalising you if you exceed the target. More information [here](https://github.com/illigtr/hydroqc/wiki/Home-Automation-and-HydroQC).
  
