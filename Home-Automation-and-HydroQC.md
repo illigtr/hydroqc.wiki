@@ -4,7 +4,7 @@ This page is intended specifically for users of Home Automation with the [HydroQ
 
 # Summary - What These Custom Automations Do
 
->TL;DR Automatic calculation of the optimal energy target to be attained, but no exceeded, during the critical anchor period in order to maximise credit dollars.
+>TL;DR Automatic calculation of the optimal energy target to be attained, but not exceeded, during the critical anchor period in order to maximise credit dollars.
 
 It is possible to maximise winter credit dollars offered by Hydro Quebec by automating energy consumption before and during winter peak demand events. This can be done *without* wasteful energy techniques that some clever, but dubious customers have resorted to.
 
