@@ -6,7 +6,7 @@ This page is intended specifically for users of Home Automation with the [HydroQ
 
 It is possible to maximise winter credit dollars offered by Hydro Quebec by automating energy consumption before and during winter peak demand events. This can be done *without* wasteful energy techniques that some clever, but dubious customers have resorted to.
 
-The goal of the Winter Credit Option was to encourage energy consumers to reduce their energy consumption during times of high demand, typically due to very cold winter conditions across the province. 
+> The goal of the Winter Credit Option was to encourage energy consumers to reduce their energy consumption during times of high demand, typically due to very cold winter conditions across the province. 
 
 Energy reduction is a matter of personal preference. Hydro Quebec recommends reducing the thermostat setting by 1-2 degrees during the high demand period and preheating the home by 1-2 degrees just prior to the peak demand event. This conservative method keeps home temperatures comfortable, but results in only a few dollars of credit.
 
